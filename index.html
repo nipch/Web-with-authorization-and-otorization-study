@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AT WEB - Ultimate</title>
+    <title>King System - Live</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,155 +13,138 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-                    animation: {
-                        blob: "blob 7s infinite",
-                        fadeIn: "fadeIn 0.5s ease-out forwards",
-                    },
-                    keyframes: {
-                        blob: {
-                            "0%": { transform: "translate(0px, 0px) scale(1)" },
-                            "33%": { transform: "translate(30px, -50px) scale(1.1)" },
-                            "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
-                            "100%": { transform: "translate(0px, 0px) scale(1)" }
-                        },
-                        fadeIn: {
-                            "0%": { opacity: "0", transform: "translateY(10px)" },
-                            "100%": { opacity: "1", transform: "translateY(0)" }
-                        }
-                    }
+                    animation: { fadeIn: "fadeIn 0.5s ease-out forwards" },
+                    keyframes: { fadeIn: { "0%": { opacity: "0", transform: "translateY(10px)" }, "100%": { opacity: "1", transform: "translateY(0)" } } }
                 }
             }
         }
     </script>
-
     <style>
         .hidden-force { display: none !important; }
-        .glass-panel { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.3); }
         .sidebar-gradient { background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%); }
-        
+        .loader { width: 20px; height: 20px; border: 3px solid #e2e8f0; border-bottom-color: transparent; border-radius: 50%; display: inline-block; animation: rotation 1s linear infinite; }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        /* Toast Styling */
         #toast-container { position: fixed; top: 1.5rem; right: 1.5rem; z-index: 100; pointer-events: none; display: flex; flex-direction: column; gap: 10px; }
         .toast { pointer-events: auto; background: white; padding: 1rem 1.5rem; border-radius: 1rem; box-shadow: 0 10px 30px -5px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 1rem; min-width: 300px; animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-left: 5px solid; }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-        
-        .loader { width: 20px; height: 20px; border: 3px solid #e2e8f0; border-bottom-color: transparent; border-radius: 50%; display: inline-block; animation: rotation 1s linear infinite; }
-        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased h-screen overflow-hidden selection:bg-indigo-500 selection:text-white">
 
     <div id="toast-container"></div>
 
-    <div id="loginPage" class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-slate-50">
-        <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
-        <div class="absolute top-0 -right-4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
-        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
-
-        <div class="relative w-full max-w-md p-8 animate-fadeIn">
-            <div class="glass-panel rounded-3xl shadow-2xl p-8 relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
-                <div class="text-center mb-8">
-                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 text-white mb-4 shadow-lg shadow-indigo-500/30">
-                        <i class="ph-fill ph-lightning text-3xl"></i>
-                    </div>
-                    <h1 class="text-3xl font-bold text-slate-900 tracking-tight">AT WEB</h1>
-                    <p class="text-slate-500 text-sm mt-2">Firebase Cloud System</p>
-                </div>
-
-                <form onsubmit="event.preventDefault(); window.handleLogin();" class="space-y-5">
-                    <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Username</label>
-                        <input type="text" id="username" placeholder="admin / user" class="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all">
-                    </div>
-                    <div class="space-y-2">
-                        <label class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-1">Password</label>
-                        <input type="password" id="password" placeholder="••••••••" class="w-full px-4 py-3 bg-slate-50/50 border border-slate-200 rounded-xl focus:bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all">
-                    </div>
-                    <button type="submit" id="btnLogin" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-4 rounded-xl transition-all shadow-xl flex items-center justify-center gap-2 group">
-                        <span id="btnText">Masuk System</span>
-                        <div id="btnLoader" class="loader border-slate-500 border-b-white hidden-force"></div>
-                    </button>
-                </form>
+    <div id="loginPage" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-100">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md animate-fadeIn text-center">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-600 text-white mb-6 shadow-lg shadow-indigo-500/30">
+                <i class="ph-fill ph-planet text-3xl"></i>
             </div>
+            <h1 class="text-2xl font-bold mb-2">King System</h1>
+            <p class="text-slate-400 text-sm mb-6">Realtime Admin & User Portal</p>
+            
+            <form onsubmit="event.preventDefault(); window.handleLogin();" class="space-y-4 text-left">
+                <input type="text" id="username" placeholder="Username (ex: king)" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all">
+                <input type="password" id="password" placeholder="Password" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all">
+                <button type="submit" id="btnLogin" class="w-full bg-slate-900 text-white font-bold py-3 rounded-xl hover:bg-slate-800 transition-all flex justify-center items-center gap-2">
+                    <span id="btnText">Masuk / Daftar</span>
+                    <div id="btnLoader" class="loader hidden-force"></div>
+                </button>
+            </form>
         </div>
     </div>
 
     <div id="dashboardPage" class="flex h-screen hidden-force opacity-0 transition-opacity duration-500">
         <aside class="w-72 sidebar-gradient text-white flex flex-col shadow-2xl z-20">
-            <div class="h-24 flex items-center px-8 border-b border-slate-700/50">
-                <span class="font-bold text-xl tracking-wide">AT<span class="text-indigo-400">System</span></span>
+            <div class="h-24 flex items-center px-8 border-b border-slate-700/50 font-bold text-xl tracking-wide">
+                King<span class="text-indigo-400">App</span>
             </div>
             <nav class="flex-1 px-4 py-8 space-y-2">
                 <button onclick="window.switchTab('home')" id="tab-home" class="w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all bg-white/10 text-white font-bold">
-                    <i class="ph ph-squares-four text-xl"></i> <span class="font-medium">Dashboard</span>
+                    <i class="ph ph-squares-four text-xl"></i> Dashboard
                 </button>
-                
+                <button onclick="window.switchTab('messages')" id="tab-messages" class="w-full flex items-center gap-4 px-5 py-4 rounded-2xl transition-all text-slate-400 hover:text-white">
+                    <i class="ph ph-chat-text text-xl"></i> <span id="menuMessageText">Kirim Laporan</span>
+                </button>
                 <div id="sidebarAdminGroup" class="hidden-force pt-8 mt-4 border-t border-slate-700/50">
-                    <p class="px-4 text-xs font-bold text-rose-400 uppercase tracking-widest mb-4">Administrator</p>
-                    <button onclick="window.switchTab('admin')" id="tab-admin" class="w-full flex items-center gap-4 px-5 py-4 text-slate-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-2xl transition-all">
-                        <i class="ph ph-users-three text-xl"></i> <span class="font-medium">Live Database</span>
+                    <p class="px-4 text-xs font-bold text-rose-400 uppercase tracking-widest mb-4">Admin Area</p>
+                    <button onclick="window.switchTab('admin')" id="tab-admin" class="w-full flex items-center gap-4 px-5 py-4 text-slate-400 hover:text-rose-300 rounded-2xl transition-all">
+                        <i class="ph ph-users-three text-xl"></i> Manage Users
                     </button>
                 </div>
             </nav>
             <div class="p-6 border-t border-slate-700/50">
-                <button onclick="window.handleLogout()" class="flex items-center justify-center gap-3 w-full px-4 py-3 bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-xl transition-all">
-                    Sign Out
-                </button>
+                <button onclick="window.handleLogout()" class="w-full py-3 bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-xl transition-all">Sign Out</button>
             </div>
         </aside>
 
         <main class="flex-1 flex flex-col bg-slate-100 overflow-hidden relative">
-            <header class="h-24 flex items-center justify-between px-10 z-10">
-                <h2 class="text-2xl font-bold text-slate-800" id="pageTitle">Overview</h2>
-                <div class="flex items-center gap-4 pl-8 bg-white/60 backdrop-blur-md py-2 px-3 rounded-full border border-white/50 shadow-sm">
-                    <div class="text-right hidden md:block">
-                        <p id="navUserName" class="text-sm font-bold text-slate-800">User</p>
-                        <p id="navUserRole" class="text-[10px] font-bold text-indigo-600 uppercase bg-indigo-50 px-2 py-0.5 rounded-full inline-block">Online</p>
-                    </div>
-                    <div class="w-10 h-10 bg-indigo-600 text-white rounded-full flex items-center justify-center font-bold relative">
-                        <i class="ph-fill ph-user"></i>
-                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full"></span>
+            <header class="h-24 flex items-center justify-between px-10 z-10 bg-white/80 backdrop-blur border-b border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-800" id="pageTitle">Dashboard</h2>
+                <div class="flex items-center gap-4">
+                    <div class="text-right">
+                        <p id="navUserName" class="font-bold text-slate-800">User</p>
+                        <span id="navUserRole" class="text-xs font-bold text-indigo-600 uppercase bg-indigo-50 px-2 py-0.5 rounded-full">Online</span>
                     </div>
                 </div>
             </header>
 
-            <div class="flex-1 overflow-auto px-10 pb-10 z-10">
+            <div class="flex-1 overflow-auto p-10 z-10">
                 
-                <div id="view-home" class="space-y-8 max-w-6xl mx-auto animate-fadeIn">
-                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-10 text-white shadow-2xl relative overflow-hidden">
-                        <div class="relative z-10">
-                            <h2 class="text-4xl font-bold mb-3">Selamat Datang, <span id="welcomeName">User</span>!</h2>
-                            <p class="text-indigo-100 text-lg">Anda terhubung ke Server Firebase (Real-Time).</p>
-                        </div>
+                <div id="view-home" class="space-y-8 max-w-5xl mx-auto animate-fadeIn">
+                    <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-10 text-white shadow-xl">
+                        <h2 class="text-3xl font-bold mb-2">Halo, <span id="welcomeName">User</span>!</h2>
+                        <p class="opacity-90">Sistem manajemen database realtime.</p>
                     </div>
-                    
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-                            <h4 class="text-slate-500 font-medium">User Terdaftar</h4>
+                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                            <h4 class="text-slate-500 font-bold">Total Pengguna</h4>
                             <p class="text-4xl font-bold text-slate-800 mt-2" id="statTotalUsers">...</p>
                         </div>
-                        <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm">
-                            <h4 class="text-slate-500 font-medium">Status Server</h4>
-                            <p class="text-xl font-bold text-emerald-600 mt-2 flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Connected (Asia-SE1)
-                            </p>
+                        <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100">
+                            <h4 class="text-slate-500 font-bold">Total Pesan/Laporan</h4>
+                            <p class="text-4xl font-bold text-indigo-600 mt-2" id="statTotalMsg">...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="view-messages" class="hidden-force max-w-5xl mx-auto animate-fadeIn">
+                    
+                    <div id="userMsgPanel" class="hidden-force space-y-6">
+                        <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-100">
+                            <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="ph-fill ph-paper-plane-tilt text-indigo-600"></i> Kirim Laporan ke Admin</h3>
+                            <div class="flex gap-4">
+                                <input type="text" id="msgInput" placeholder="Tulis keluhan atau laporan di sini..." class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-indigo-500">
+                                <button onclick="window.sendMessage()" class="px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all">Kirim</button>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-3">Admin akan menerima pesan ini secara instan (Realtime).</p>
+                        </div>
+                        <h3 class="font-bold text-slate-500 ml-2">Riwayat Pesan Semua User:</h3>
+                        <div id="msgListUser" class="space-y-3">
+                            </div>
+                    </div>
+
+                    <div id="adminMsgPanel" class="hidden-force space-y-6">
+                        <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">
+                            <i class="ph-fill ph-inbox text-rose-500"></i> Inbox Laporan Masuk
+                        </h3>
+                        <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden p-6">
+                            <div id="msgListAdmin" class="space-y-3">
+                                <p class="text-slate-400 italic text-center">Belum ada pesan masuk.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
                 <div id="view-admin" class="hidden-force max-w-6xl mx-auto animate-fadeIn">
-                    <div class="flex justify-between items-center mb-8">
-                        <div>
-                            <h3 class="text-2xl font-bold text-slate-800">Database Pengguna</h3>
-                            <p class="text-sm text-slate-500">Data sinkron secara langsung (Real-Time).</p>
-                        </div>
-                        <span class="text-xs bg-rose-50 text-rose-600 px-4 py-2 rounded-full font-bold border border-rose-100">Admin Access</span>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-slate-800">Database Pengguna</h3>
+                        <button onclick="window.refreshData()" class="text-indigo-600 hover:underline text-sm font-bold">Refresh Data</button>
                     </div>
-                    
                     <div class="bg-white border border-slate-100 rounded-3xl shadow-xl overflow-hidden">
                         <table class="w-full text-left">
                             <thead class="bg-slate-50 border-b border-slate-100">
                                 <tr>
-                                    <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase">Username</th>
+                                    <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase">User</th>
                                     <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase">Role</th>
                                     <th class="px-8 py-5 text-xs font-bold text-slate-400 uppercase text-right">Aksi</th>
                                 </tr>
@@ -175,12 +158,42 @@
         </main>
     </div>
 
+    <div id="editModal" class="fixed inset-0 z-[60] hidden-force flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-8 animate-fadeIn">
+            <h3 class="text-xl font-bold mb-4">Edit Data User</h3>
+            <input type="hidden" id="editUid">
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Nama Lengkap</label>
+                    <input type="text" id="editName" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Role / Jabatan</label>
+                    <select id="editRole" class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none">
+                        <option value="user">User Biasa</option>
+                        <option value="admin">Admin (Full Control)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-500 uppercase">Password Baru (Opsional)</label>
+                    <input type="text" id="editPass" placeholder="Isi jika ingin reset..." class="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
+                </div>
+            </div>
+            <div class="flex gap-3 mt-8">
+                <button onclick="document.getElementById('editModal').classList.add('hidden-force')" class="flex-1 py-2 bg-slate-100 text-slate-600 rounded-xl font-bold">Batal</button>
+                <button onclick="window.saveUserEdit()" class="flex-1 py-2 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700">Simpan</button>
+            </div>
+        </div>
+    </div>
+
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getDatabase, ref, set, onValue, remove, get, child } 
+        import { getDatabase, ref, set, onValue, remove, get, child, update, push } 
         from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
+        // 🔥🔥 PASTE CONFIG FIREBASE KAMU DISINI 🔥🔥
         const firebaseConfig = {
+            // ... Tempel kode dari firebase console di sini ...
             apiKey: "AIzaSyDQYhOJ7xTInYG4uw1AZ_tgm5OtN3Q_Ig0",
             authDomain: "web-at-28875.firebaseapp.com",
             databaseURL: "https://web-at-28875-default-rtdb.asia-southeast1.firebasedatabase.app",
@@ -193,158 +206,214 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        const showToast = (msg, type='success') => {
-            const box = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            const color = type === 'error' ? 'border-rose-500 text-rose-600' : 'border-emerald-500 text-emerald-600';
-            el.className = `toast ${color}`;
-            el.innerHTML = `<span class="font-medium text-sm text-slate-700">${msg}</span>`;
-            box.appendChild(el);
-            setTimeout(() => el.remove(), 3000);
-        };
-
+        // --- AUTH & LOGIN ---
         window.handleLogin = async function() {
             let uInputRaw = document.getElementById('username').value.toLowerCase().trim();
             let uInput = uInputRaw.replace(/\./g, '_'); 
             const pInput = document.getElementById('password').value;
-
-            if(!uInput || !pInput) return showToast('Isi username & password!', 'error');
+            if(!uInput || !pInput) return showToast('Isi semua data!', 'error');
 
             const btn = document.getElementById('btnLogin');
-            const txt = document.getElementById('btnText');
-            const load = document.getElementById('btnLoader');
-            btn.disabled = true; txt.classList.add('hidden-force'); load.classList.remove('hidden-force');
+            btn.disabled = true; 
+            document.getElementById('btnLoader').classList.remove('hidden-force');
 
-            const dbRef = ref(db);
-            
             try {
-                const snapshot = await get(child(dbRef, `users/${uInput}`));
-                
+                const snapshot = await get(child(ref(db), `users/${uInput}`));
                 if (snapshot.exists()) {
-                    const userData = snapshot.val();
-                    if (userData.password === pInput) {
-                        doLoginSuccess(userData);
-                    } else {
-                        showToast('Password Salah!', 'error');
-                        resetBtn();
-                    }
+                    const data = snapshot.val();
+                    if(data.password === pInput) loginSuccess(data);
+                    else { showToast('Password Salah', 'error'); resetBtn(); }
                 } else {
-                    const newRole = (uInput === 'admin' || uInput === 'king') ? 'admin' : 'user';
-                    const newUser = { 
-                        username: uInput, 
-                        password: pInput, 
-                        role: newRole,
-                        name: 'User ' + uInput 
-                    };
+                    const role = (uInput === 'admin' || uInput === 'king') ? 'admin' : 'user';
+                    const newUser = { username: uInput, password: pInput, role: role, name: 'User ' + uInput };
                     await set(ref(db, 'users/' + uInput), newUser);
-                    doLoginSuccess(newUser, 'Akun Baru Berhasil Dibuat!');
+                    loginSuccess(newUser, 'Akun Baru Dibuat!');
                 }
-            } catch (error) {
-                console.error(error);
-                showToast('Gagal koneksi: ' + error.message, 'error');
-                resetBtn();
-            }
+            } catch (e) { showToast('Gagal Koneksi', 'error'); resetBtn(); }
         };
 
         function resetBtn() {
             document.getElementById('btnLogin').disabled = false;
-            document.getElementById('btnText').classList.remove('hidden-force');
             document.getElementById('btnLoader').classList.add('hidden-force');
         }
 
-        function doLoginSuccess(user, msg='Login Berhasil') {
+        function loginSuccess(user, msg='Login Berhasil') {
             sessionStorage.setItem('onlineUser', JSON.stringify(user));
             showToast(msg);
             renderApp();
         }
 
-        window.handleLogout = function() {
-            sessionStorage.removeItem('onlineUser');
-            location.reload();
-        }
+        window.handleLogout = function() { sessionStorage.removeItem('onlineUser'); location.reload(); }
 
+        // --- APP LOGIC ---
         function renderApp() {
             const user = JSON.parse(sessionStorage.getItem('onlineUser'));
-            if (!user) return; 
+            if (!user) return;
 
             document.getElementById('loginPage').classList.add('hidden-force');
-            const dash = document.getElementById('dashboardPage');
-            dash.classList.remove('hidden-force');
-            setTimeout(() => dash.classList.remove('opacity-0'), 100);
+            document.getElementById('dashboardPage').classList.remove('hidden-force');
+            setTimeout(() => document.getElementById('dashboardPage').classList.remove('opacity-0'), 100);
 
             document.getElementById('navUserName').textContent = user.name;
             document.getElementById('navUserRole').textContent = user.role.toUpperCase();
             document.getElementById('welcomeName').textContent = user.name;
 
+            // Atur Menu berdasarkan Role
             if(user.role === 'admin') {
                 document.getElementById('sidebarAdminGroup').classList.remove('hidden-force');
+                document.getElementById('menuMessageText').textContent = "Inbox Laporan"; // Admin lihat Inbox
+                document.getElementById('adminMsgPanel').classList.remove('hidden-force');
+            } else {
+                document.getElementById('menuMessageText').textContent = "Kirim Laporan"; // User lihat Kirim
+                document.getElementById('userMsgPanel').classList.remove('hidden-force');
             }
 
-            const usersRef = ref(db, 'users');
-            onValue(usersRef, (snapshot) => {
-                const data = snapshot.val();
-                const userList = data ? Object.values(data) : [];
-                
-                document.getElementById('statTotalUsers').textContent = userList.length;
-
-                if(user.role === 'admin') {
-                    const tbody = document.getElementById('userTableBody');
-                    tbody.innerHTML = '';
-                    
-                    userList.forEach(u => {
-                        const isSelf = u.username === user.username;
-                        const btnHtml = isSelf 
-                            ? `<span class="text-slate-400 text-xs italic">Sesi Anda</span>` 
-                            : `<button onclick="window.deleteOnlineUser('${u.username}')" class="text-rose-600 hover:bg-rose-50 px-3 py-1 rounded-lg text-sm font-bold transition">Hapus</button>`;
-                        
-                        const badgeRole = u.role === 'admin' 
-                            ? `<span class="bg-indigo-50 text-indigo-700 px-2 py-1 rounded text-xs font-bold border border-indigo-100">ADMIN</span>`
-                            : `<span class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs font-bold">USER</span>`;
-
-                        const row = `
-                            <tr class="hover:bg-slate-50 border-b border-slate-50 transition">
-                                <td class="px-8 py-4 font-bold text-slate-700">${u.name} <br><span class="text-xs text-slate-400 font-normal">@${u.username}</span></td>
-                                <td class="px-8 py-4">${badgeRole}</td>
-                                <td class="px-8 py-4 text-right">${btnHtml}</td>
-                            </tr>
-                        `;
-                        tbody.innerHTML += row;
-                    });
-                }
-            });
-
+            setupRealtimeListener(user);
+            setupMessageListener(user);
             window.switchTab('home');
         }
 
-        window.deleteOnlineUser = function(targetUser) {
-            if(confirm(`Yakin ingin menghapus @${targetUser}?`)) {
-                remove(ref(db, 'users/' + targetUser))
-                    .then(() => showToast('User berhasil dihapus', 'success'))
-                    .catch((err) => showToast('Gagal: ' + err.message, 'error'));
-            }
+        // --- REALTIME USERS (TABLE) ---
+        function setupRealtimeListener(currentUser) {
+            onValue(ref(db, 'users'), (snapshot) => {
+                const data = snapshot.val();
+                const list = data ? Object.values(data) : [];
+                document.getElementById('statTotalUsers').textContent = list.length;
+
+                if(currentUser.role === 'admin') {
+                    const tbody = document.getElementById('userTableBody');
+                    tbody.innerHTML = '';
+                    list.forEach(u => {
+                        const isSelf = u.username === currentUser.username;
+                        const btns = isSelf ? '<span class="text-xs text-slate-400">Sesi Anda</span>' :
+                        `<div class="flex justify-end gap-2">
+                            <button onclick="window.openEdit('${u.username}')" class="p-2 bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-600 hover:text-white transition"><i class="ph-bold ph-pencil-simple"></i></button>
+                            <button onclick="window.deleteUser('${u.username}')" class="p-2 bg-rose-50 text-rose-600 rounded-lg hover:bg-rose-600 hover:text-white transition"><i class="ph-bold ph-trash"></i></button>
+                        </div>`;
+                        
+                        tbody.innerHTML += `
+                        <tr class="hover:bg-slate-50 border-b border-slate-50">
+                            <td class="px-8 py-4 font-bold text-slate-700">${u.name} <div class="text-xs text-slate-400 font-normal">@${u.username}</div></td>
+                            <td class="px-8 py-4"><span class="bg-slate-100 px-2 py-1 rounded text-xs font-bold uppercase">${u.role}</span></td>
+                            <td class="px-8 py-4 text-right">${btns}</td>
+                        </tr>`;
+                    });
+                }
+            });
         }
 
-        window.switchTab = function(tab) {
-            ['home', 'admin'].forEach(t => {
-                document.getElementById('view-'+t)?.classList.add('hidden-force');
-                document.getElementById('tab-'+t)?.classList.remove('bg-white/10', 'text-white', 'font-bold');
-                document.getElementById('tab-'+t)?.classList.add('text-slate-400');
+        // --- REALTIME MESSAGES (CHAT/REPORT) ---
+        function setupMessageListener(currentUser) {
+            onValue(ref(db, 'messages'), (snapshot) => {
+                const data = snapshot.val();
+                const msgs = data ? Object.entries(data).map(([k,v]) => ({id:k, ...v})).reverse() : [];
+                document.getElementById('statTotalMsg').textContent = msgs.length;
+
+                // Render untuk Admin (Bisa Hapus)
+                if(currentUser.role === 'admin') {
+                    const container = document.getElementById('msgListAdmin');
+                    container.innerHTML = msgs.length ? '' : '<p class="text-center text-slate-400">Belum ada pesan.</p>';
+                    
+                    msgs.forEach(m => {
+                        container.innerHTML += `
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex justify-between items-start">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="font-bold text-indigo-600">${m.sender}</span>
+                                    <span class="text-xs text-slate-400">${new Date(m.time).toLocaleTimeString()}</span>
+                                </div>
+                                <p class="text-slate-700 text-sm">${m.text}</p>
+                            </div>
+                            <button onclick="window.delMsg('${m.id}')" class="text-rose-400 hover:text-rose-600"><i class="ph-bold ph-trash"></i></button>
+                        </div>`;
+                    });
+                } 
+                // Render untuk User (View Only)
+                else {
+                    const container = document.getElementById('msgListUser');
+                    container.innerHTML = '';
+                    msgs.forEach(m => {
+                        container.innerHTML += `
+                        <div class="p-3 border-b border-slate-100 last:border-0">
+                            <span class="font-bold text-sm text-slate-800">${m.sender}:</span> 
+                            <span class="text-sm text-slate-600">${m.text}</span>
+                        </div>`;
+                    });
+                }
             });
-            
-            document.getElementById('view-'+tab).classList.remove('hidden-force');
-            document.getElementById('view-'+tab).classList.add('animate-fadeIn');
-            
-            const btn = document.getElementById('tab-'+tab);
-            if(btn) {
-                btn.classList.remove('text-slate-400');
-                btn.classList.add('bg-white/10', 'text-white', 'font-bold');
+        }
+
+        // --- ACTIONS: ADMIN CRUD ---
+        window.openEdit = async function(uid) {
+            const snapshot = await get(child(ref(db), `users/${uid}`));
+            if(snapshot.exists()) {
+                const u = snapshot.val();
+                document.getElementById('editUid').value = u.username;
+                document.getElementById('editName').value = u.name;
+                document.getElementById('editRole').value = u.role;
+                document.getElementById('editPass').value = '';
+                document.getElementById('editModal').classList.remove('hidden-force');
             }
-            
-            document.getElementById('pageTitle').textContent = tab === 'home' ? 'Overview' : 'Live Database';
+        };
+
+        window.saveUserEdit = async function() {
+            const uid = document.getElementById('editUid').value;
+            const newData = {
+                name: document.getElementById('editName').value,
+                role: document.getElementById('editRole').value
+            };
+            const pass = document.getElementById('editPass').value;
+            if(pass) newData.password = pass;
+
+            await update(ref(db, `users/${uid}`), newData);
+            document.getElementById('editModal').classList.add('hidden-force');
+            showToast('Data User Diupdate!');
+        };
+
+        window.deleteUser = function(uid) {
+            if(confirm('Hapus permanen?')) remove(ref(db, `users/${uid}`));
+        };
+
+        // --- ACTIONS: MESSAGING ---
+        window.sendMessage = async function() {
+            const txt = document.getElementById('msgInput').value;
+            const user = JSON.parse(sessionStorage.getItem('onlineUser'));
+            if(!txt) return;
+
+            await push(ref(db, 'messages'), {
+                sender: user.name,
+                text: txt,
+                time: Date.now()
+            });
+            document.getElementById('msgInput').value = '';
+            showToast('Laporan Terkirim!');
+        };
+
+        window.delMsg = function(id) {
+            if(confirm('Hapus pesan ini?')) remove(ref(db, `messages/${id}`));
+        };
+
+        // --- TABS & UTILS ---
+        window.switchTab = function(t) {
+            ['home','messages','admin'].forEach(x => {
+                document.getElementById('view-'+x)?.classList.add('hidden-force');
+                document.getElementById('tab-'+x)?.classList.remove('bg-white/10','text-white','font-bold');
+                document.getElementById('tab-'+x)?.classList.add('text-slate-400');
+            });
+            document.getElementById('view-'+t).classList.remove('hidden-force');
+            const btn = document.getElementById('tab-'+t);
+            if(btn) { btn.classList.add('bg-white/10','text-white','font-bold'); btn.classList.remove('text-slate-400'); }
+        };
+
+        function showToast(m,t='success'){
+            const el = document.createElement('div');
+            el.className = `toast border-${t==='error'?'rose':'emerald'}-500 text-${t==='error'?'rose':'emerald'}-600`;
+            el.innerHTML = `<span>${m}</span>`;
+            document.getElementById('toast-container').appendChild(el);
+            setTimeout(()=>el.remove(),3000);
         }
 
         if(sessionStorage.getItem('onlineUser')) renderApp();
-
     </script>
 </body>
 </html>
